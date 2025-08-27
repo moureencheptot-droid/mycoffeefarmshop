@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop Management • Demo</title>
+  <style>
+    :root{
+      --primary:#673b14;
+      --accent:#d9a066;
+      --bg:#f7f5f3;
+      --radius:12px;
+      font-family:"Segoe UI", Tahoma, sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:#222;}
+    header{padding:1rem;background:var(--primary);color:white;text-align:center;}
+    nav{display:flex;gap:0.5rem;justify-content:center;margin:1rem;flex-wrap:wrap;}
+    nav button{padding:.5rem 1rem;border:none;background:var(--accent);border-radius:var(--radius);cursor:pointer;}
+    section{display:none;padding:1rem;animation:fade .15s ease;}
+    section.active{display:block;}
+    form{display:grid;gap:.75rem;max-width:500px;margin:auto;}
+    .form-group{display:flex;flex-direction:column;}
+    label{margin-bottom:.25rem;font-weight:600;}
+    input, select{padding:.5rem;border-radius:var(--radius);border:1px solid #ccc;}
+    #splash{position:fixed;inset:0;background:url('https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1280&q=60') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-shadow:0 2px 4px rgba(0,0,0,.6);font-size:clamp(1.5rem,5vw,3rem);z-index:999;transition:opacity .15s;}
+    #splash button{margin-top:1.5rem;padding:.75rem 2rem;border:none;background:var(--accent);border-radius:var(--radius);font-size:1rem;cursor:pointer;color:#222;}
+    @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div>Coffee Shop Management</div>
+    <button id="enterBtn">Enter</button>
+  </div>
+
+  <header>
+    <h1>Coffee Shop Management System</h1>
+  </header>
+
+  <nav>
+    <button data-section="coffee">Coffee Form</button>
+    <button data-section="customer">Customer Form</button>
+    <button data-section="delivery">Delivery Form</button>
+    <button data-section="employee">Employee Form</button>
+    <button data-section="order">Place Order Form</button>
+  </nav>
+
+  <!-- Coffee Form -->
+  <section id="coffee" class="active">
+    <h2>Coffee Details</h2>
+    <form id="coffeeForm">
+      <div class="form-group"><label for="coffeeId">Coffee ID</label><input id="coffeeId" type="text" required /></div>
+      <div class="form-group"><label for="coffeeName">Name</label><input id="coffeeName" type="text" required /></div>
+      <div class="form-group"><label for="origin">Origin</label><input id="origin" type="text" placeholder="e.g. Kenya" /></div>
+      <div class="form-group"><label for="roast">Roast Level</label><select id="roast"><option>Light</option><option>Medium</option><option>Dark</option></select></div>
+      <div class="form-group"><label for="flavor">Flavor Notes</label><input id="flavor" type="text" placeholder="e.g. Citrus, floral" /></div>
+      <div class="form-group"><label for="price">Price (Ksh)</label><input id="price" type="number" step="0.01" required /></div>
+      <div class="form-group"><label for="stock">Stock (kg)</label><input id="stock" type="number" /></div>
+    </form>
+  </section>
+
+  <!-- Customer Form -->
+  <section id="customer">
+    <h2>Customer Details</h2>
+    <form id="customerForm">
+      <div class="form-group"><label for="custId">Customer ID</label><input id="custId" type="text" required /></div>
+      <div class="form-group"><label for="custFirstName">First Name</label><input id="custFirstName" type="text" required /></div>
+      <div class="form-group"><label for="custLastName">Last Name</label><input id="custLastName" type="text" required /></div>
+      <div class="form-group"><label for="custPhone">Phone</label><input id="custPhone" type="tel" placeholder="+254..." /></div>
+      <div class="form-group"><label for="custEmail">Email</label><input id="custEmail" type="email" /></div>
+      <div class="form-group"><label for="custAddress">Address</label><input id="custAddress" type="text" /></div>
+    </form>
+  </section>
+
+  <!-- Delivery Form -->
+  <section id="delivery">
+    <h2>Delivery Details</h2>
+    <form id="deliveryForm">
+      <div class="form-group"><label for="deliveryId">Delivery ID</label><input id="deliveryId" type="text" required /></div>
+      <div class="form-group"><label for="deliveryOrderId">Order ID</label><input id="deliveryOrderId" type="text" /></div>
+      <div class="form-group"><label for="deliveryCustomer">Customer ID</label><input id="deliveryCustomer" type="text" /></div>
+      <div class="form-group"><label for="deliveryDate">Delivery Date</label><input id="deliveryDate" type="date" /></div>
+      <div class="form-group"><label for="deliveryStatus">Status</label><select id="deliveryStatus"><option>Pending</option><option>Shipped</option><option>Delivered</option></select></div>
+      <div class="form-group"><label for="courierName">Courier Name</label><input id="courierName" type="text" /></div>
+    </form>
+  </section>
+
+  <!-- Employee Form -->
+  <section id="employee">
+    <h2>Employee Details</h2>
+    <form id="employeeForm">
+      <div class="form-group"><label for="empId">Employee ID</label><input id="empId" type="text" required /></div>
+      <div class="form-group"><label for="empFirstName">First Name</label><input id="empFirstName" type="text" required /></div>
+      <div class="form-group"><label for="empLastName">Last Name</label><input id="empLastName" type="text" required /></div>
+      <div class="form-group"><label for="empPosition">Position</label><input id="empPosition" type="text" /></div>
+      <div class="form-group"><label for="empPhone">Phone</label><input id="empPhone" type="tel" /></div>
+      <div class="form-group"><label for="empEmail">Email</label><input id="empEmail" type="email" /></div>
+      <div class="form-group"><label for="hireDate">Hire Date</label><input id="hireDate" type="date" /></div>
+    </form>
+  </section>
+
+  <!-- Place Order Form -->
+  <section id="order">
+    <h2>Place Order</h2>
+    <form id="orderForm">
+      <div class="form-group"><label for="orderId">Order ID</label><input id="orderId" type="text" required /></div>
+      <div class="form-group"><label for="orderCustomer">Customer ID</label><input id="orderCustomer" type="text" required /></div>
+      <div class="form-group"><label for="orderCoffee">Coffee ID</label><input id="orderCoffee" type="text" required /></div>
+      <div class="form-group"><label for="orderQty">Quantity (kg)</label><input id="orderQty" type="number" step="0.01" required /></div>
+      <div class="form-group"><label for="orderDate">Order Date</label><input id="orderDate" type="date" value="2025-07-07" /></div>
+      <div class="form-group"><label for="paymentMethod">Payment Method</label><select id="paymentMethod"><option>Cash</option><option>Card</option><option>Mobile Money</option></select></div>
+    </form>
+  </section>
+
+  <script>
+    // Replace token for today's date
+    document.getElementById('orderDate').value = new Date().toISOString().split('T')[0];
+
+    // Navigation
+    const buttons = document.querySelectorAll('nav button');
+    const sections = document.querySelectorAll('section');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      sections.forEach(sec => sec.classList.remove('active'));
+      document.getElementById(btn.dataset.section).classList.add('active');
+    }));
+
+    // Splash screen logic
+    const splash = document.getElementById('splash');
+    const enterBtn = document.getElementById('enterBtn');
+    function hideSplash(){ splash.style.opacity = '0'; setTimeout(()=>splash.style.display='none',600); }
+    enterBtn.addEventListener('click', hideSplash);
+    setTimeout(hideSplash, 3000); // auto hide after 3s
+  </script>
+</body>
+</html>
